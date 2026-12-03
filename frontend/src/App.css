@@ -1,0 +1,441 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --coral: #ef9a8a;
+  --periwinkle: #929ac3;
+  --cream: #fcecd8;
+  --slate: #535b66;
+  --white: #ffffff;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--slate);
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* BLANK WHITE HEADER: 'begin' UPPER LEFT, LOGO UPPER RIGHT */
+.top-navbar {
+  position: relative;
+  width: 100%;
+  background-color: var(--white);
+  padding: 16px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-begin-link {
+  color: var(--coral);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: 0.4px;
+}
+
+.nav-begin-link:hover {
+  opacity: 0.75;
+}
+
+.nav-logo-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.nav-logo-img {
+  height: 62px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  mix-blend-mode: multiply; /* blends white JPG background seamlessly */
+}
+
+/* BRAND TAG HEADER */
+.brand-tag {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: 'Oswald', sans-serif;
+  font-size: 13px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  margin-bottom: 48px;
+}
+
+.brand-tag .line {
+  width: 75px;
+  height: 2px;
+  display: inline-block;
+}
+
+.brand-tag.light {
+  color: var(--white);
+}
+.brand-tag.light .line {
+  background-color: var(--white);
+}
+
+.brand-tag.dark {
+  color: var(--slate);
+}
+.brand-tag.dark .line {
+  background-color: var(--slate);
+}
+
+/* 1. HERO SECTION */
+.hero-section {
+  background-color: var(--coral);
+  padding: 64px 0 80px;
+  color: var(--white);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 40px;
+}
+
+.hero-content h1 {
+  font-size: 3.75rem;
+  font-weight: 700;
+  line-height: 1.08;
+  margin-bottom: 24px;
+}
+
+.hero-subtitle {
+  font-size: 1.05rem;
+  max-width: 410px;
+  margin-bottom: 36px;
+}
+
+.btn-pill-blue {
+  display: inline-block;
+  background-color: var(--periwinkle);
+  color: var(--white);
+  border: 2px solid var(--white);
+  border-radius: 50px;
+  padding: 12px 38px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-align: center;
+  text-decoration: none;
+  letter-spacing: 0.8px;
+  line-height: 1.35;
+  transition: transform 0.2s ease;
+}
+
+.btn-pill-blue:hover {
+  transform: translateY(-2px);
+}
+
+/* Curved 2-part image collage */
+.hero-image-collage {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 520px;
+}
+
+.collage-slice {
+  flex: 1;
+  background-size: 100% 200%;
+  background-repeat: no-repeat;
+}
+
+.top-slice {
+  background-position: center top;
+  border-top-right-radius: 220px;
+  border-bottom-left-radius: 220px;
+}
+
+.bottom-slice {
+  background-position: center bottom;
+  border-top-right-radius: 220  px;
+  border-bottom-left-radius: 220px;
+}
+
+/* 2. QUOTE BANNER */
+.quote-section {
+  background-size: cover;
+  background-position: center;
+  min-height: 540px;
+  display: flex;
+  align-items: center;
+}
+
+.quote-overlay {
+  width: 100%;
+  min-height: 540px;
+  background: rgba(0, 0, 0, 0.22);
+  display: flex;
+  align-items: center;
+}
+
+.quote-grid {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--white);
+}
+
+.quote-left {
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.quote-right {
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: center;
+  margin-right: 40px;
+}
+
+/* 3. BEGINNER-FRIENDLY SECTION */
+.beginner-section {
+  background-color: var(--white);
+  padding: 90px 0;
+}
+
+.beginner-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 60px;
+}
+
+.beginner-text h2 {
+  color: var(--coral);
+  font-size: 2.6rem;
+  line-height: 1.15;
+  margin-bottom: 24px;
+}
+
+.beginner-text p {
+  font-size: 1.25rem;
+  color: var(--slate);
+  max-width: 440px;
+}
+
+.quarter-circle-img {
+  width: 100%;
+  max-width: 480px;
+  height: 480px;
+  object-fit: cover;
+  border-bottom-left-radius: 440px;
+  display: block;
+  margin-left: auto;
+}
+
+/* SHARED CARDS GRID (CLASSES & TESTIMONIALS) */
+.section-heading {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 48px;
+}
+
+.section-heading.white {
+  color: var(--white);
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+/* 4. OUR CLASSES */
+.classes-section {
+  background-color: var(--periwinkle);
+  padding: 80px 0 95px;
+}
+
+.class-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--white);
+}
+
+.class-card-top {
+  background-color: var(--cream);
+  padding: 36px 24px 44px;
+  flex: 1;
+}
+
+.class-step {
+  display: block;
+  color: var(--coral);
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 14px;
+}
+
+.class-card-top h3 {
+  color: var(--coral);
+  font-size: 1.15rem;
+  margin-bottom: 16px;
+}
+
+.class-card-top p {
+  font-size: 0.92rem;
+  color: var(--slate);
+}
+
+.class-card-bottom {
+  background-color: var(--white);
+  padding: 24px;
+  text-align: center;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1.5px solid var(--slate);
+  color: var(--slate);
+  border-radius: 50px;
+  padding: 10px 28px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-outline:hover {
+  background-color: var(--slate);
+  color: var(--white);
+}
+
+/* 5. TESTIMONIALS */
+.testimonials-section {
+  background-color: var(--coral);
+  padding: 80px 0 95px;
+}
+
+.testimonial-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.testimonial-body {
+  background-color: var(--white);
+  padding: 44px 24px;
+  text-align: center;
+  font-size: 0.92rem;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.testimonial-footer {
+  background-color: var(--periwinkle);
+  color: var(--white);
+  text-align: center;
+  padding: 18px;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+/* 6. FOOTER */
+.footer-section {
+  background-color: var(--cream);
+  padding: 70px 0 85px;
+}
+
+.footer-columns {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 60px;
+  max-width: 780px;
+  margin-bottom: 48px;
+}
+
+.footer-col h4 {
+  color: var(--coral);
+  font-size: 1.2rem;
+  margin-bottom: 14px;
+}
+
+.footer-col p {
+  font-size: 0.95rem;
+}
+
+.footer-spacer {
+  margin-top: 22px;
+}
+
+.follow-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 460px;
+  max-width: 100%;
+  border: 1.5px solid var(--slate);
+  border-radius: 50px;
+  padding: 16px 32px;
+}
+
+.follow-pill span {
+  color: var(--coral);
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.social-icons {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+
+.social-icons a {
+  color: var(--slate);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+/* RESPONSIVE FOR MOBILE/TABLET */
+@media (max-width: 900px) {
+  .hero-grid,
+  .beginner-grid,
+  .footer-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .quote-grid {
+    flex-direction: column;
+    text-align: center;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 560px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero-content h1 {
+    font-size: 2.6rem;
+  }
+}
